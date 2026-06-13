@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+/* ════════════════════════════════════════
+   NAVBAR
+════════════════════════════════════════ */
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0d1b2e 0%, #102a4a 60%, #0e2340 100%);
+  padding: 10px 40px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(2, 126, 227, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+/* ════════════════════════════════════════
+   NAV LINKS LIST
+════════════════════════════════════════ */
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  margin: 0;
+  padding: 0;
+}
+
+/* ════════════════════════════════════════
+   LOGO ITEM
+════════════════════════════════════════ */
+.logo-item {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.logo-img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#0d1b2e, #0d1b2e) padding-box,
+    linear-gradient(180deg, #ffd700, #027ee3) border-box;
+  box-shadow: 0 0 12px rgba(2, 126, 227, 0.4);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.logo-img:hover {
+  box-shadow: 0 0 22px rgba(255, 215, 0, 0.5);
+  transform: scale(1.07);
+}
+
+/* ════════════════════════════════════════
+   NAV LINKS
+════════════════════════════════════════ */
+.nav-item {
+  color: rgba(220, 235, 255, 0.88);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s;
+}
+
+/* Animated underline on hover */
+.nav-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ffd700, #ff8c00);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #ffd700;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* Active link style */
+.nav-item.active {
+  color: #ffd700;
+}
+
+.nav-item.active::after {
+  width: 100%;
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE — MOBILE
+════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 12px 20px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 12px;
+  }
+
+  .logo-item {
+    gap: 0;
+  }
+
+  .nav-item {
+    font-size: 0.95rem;
+  }
+}
